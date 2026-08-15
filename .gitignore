@@ -1,0 +1,22 @@
+# Never commit credentials or the real config
+config/settings.yaml
+.env
+*.pem
+
+# Data: far too large for git, and MOSDAC data should not be redistributed
+data/
+*.h5
+*.hdf5
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/

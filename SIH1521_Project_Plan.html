@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIH1521 — Project & Website Plan</title>
+<style>
+  :root{
+    --bg:#f6f8fb; --panel:#ffffff; --ink:#12213a; --ink2:#4a5b73; --muted:#7a8ba3;
+    --line:#dbe4ee; --navy:#12304f; --blue:#1f6fb2; --blue-soft:#e8f1f8;
+    --accent:#c2410c; --accent-soft:#fdf0e8; --green:#1b7a4b; --green-soft:#eaf6ef;
+    --warn:#b45309; --warn-soft:#fef6e7; --shadow:0 1px 2px rgba(18,48,79,.06),0 8px 24px rgba(18,48,79,.06);
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1520; --panel:#141f2e; --ink:#e8eef6; --ink2:#a9bbd0; --muted:#7d90a8;
+      --line:#243449; --navy:#0a1a2b; --blue:#5aa8e6; --blue-soft:#152a3d;
+      --accent:#f08b5a; --accent-soft:#33200f;
+      --green:#4fc98a; --green-soft:#122a1e; --warn:#e0a63b; --warn-soft:#2e2410;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:74px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1140px; margin:0 auto; padding:0 22px}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--panel) 88%,transparent);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; gap:18px; height:58px; overflow-x:auto}
+  nav .brand{font-weight:700; color:var(--navy); white-space:nowrap; font-size:14px}
+  @media (prefers-color-scheme: dark){ nav .brand{color:var(--ink)} }
+  nav a{
+    color:var(--ink2); text-decoration:none; font-size:13.5px; white-space:nowrap;
+    padding:5px 9px; border-radius:7px;
+  }
+  nav a:hover{background:var(--blue-soft); color:var(--blue)}
+
+  /* ---------- hero ---------- */
+  header{background:linear-gradient(160deg,var(--navy),#1b4670); color:#fff; padding:54px 0 46px}
+  header .tag{
+    display:inline-block; font-size:11.5px; letter-spacing:.11em; text-transform:uppercase;
+    background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22);
+    padding:5px 12px; border-radius:99px; margin-bottom:16px;
+  }
+  header h1{margin:0 0 12px; font-size:34px; line-height:1.22; letter-spacing:-.01em; max-width:23ch}
+  header p.lead{margin:0 0 24px; font-size:16px; line-height:1.6; color:#c9dcee; max-width:66ch}
+  .facts{display:flex; flex-wrap:wrap; gap:10px}
+  .fact{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16);
+        border-radius:9px; padding:9px 14px; font-size:13px}
+  .fact b{display:block; font-size:11px; color:#9dbcd8; font-weight:600;
+          letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0; border-bottom:1px solid var(--line)}
+  .kicker{font-size:11.5px; letter-spacing:.13em; text-transform:uppercase;
+          color:var(--blue); font-weight:700; margin-bottom:9px}
+  h2{margin:0 0 10px; font-size:26px; letter-spacing:-.01em; line-height:1.25}
+  h3{margin:30px 0 10px; font-size:17px; color:var(--navy)}
+  @media (prefers-color-scheme: dark){ h3{color:var(--ink)} }
+  h4{margin:20px 0 8px; font-size:14px; color:var(--ink)}
+  .sub{color:var(--ink2); max-width:74ch; margin:0 0 22px}
+  p{margin:0 0 12px}
+
+  /* ---------- generic cards ---------- */
+  .grid{display:grid; gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){ .g3,.g2{grid-template-columns:1fr} }
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+        padding:18px; box-shadow:var(--shadow)}
+  .card h4{margin:0 0 7px; font-size:14.5px}
+  .card p{margin:0; font-size:13.6px; color:var(--ink2); line-height:1.55}
+  .card.bad{border-left:3px solid var(--accent)}
+  .card.good{border-left:3px solid var(--green)}
+  .card.neutral{border-left:3px solid var(--blue)}
+
+  .note{background:var(--warn-soft); border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);
+        border-left:3px solid var(--warn); border-radius:10px; padding:15px 17px; margin:20px 0}
+  .note b{color:var(--warn)}
+  .note p{font-size:13.8px; color:var(--ink2); margin:0}
+  .note p+p{margin-top:8px}
+
+  /* ---------- tables ---------- */
+  .tableWrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius);
+             background:var(--panel); box-shadow:var(--shadow)}
+  table{border-collapse:collapse; width:100%; min-width:620px; font-size:13.4px}
+  th{background:var(--navy); color:#fff; text-align:left; padding:10px 13px; font-weight:600;
+     font-size:12.4px; letter-spacing:.03em}
+  td{padding:10px 13px; border-top:1px solid var(--line); color:var(--ink2); vertical-align:top}
+  td b,td strong{color:var(--ink)}
+  tbody tr:nth-child(even){background:color-mix(in srgb,var(--blue-soft) 45%,transparent)}
+
+  /* ---------- module map ---------- */
+  .layer{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+         padding:16px 18px; margin-bottom:12px; box-shadow:var(--shadow)}
+  .layerHead{display:flex; align-items:baseline; gap:10px; margin-bottom:12px; flex-wrap:wrap}
+  .layerNum{background:var(--blue); color:#fff; font-size:11px; font-weight:700; letter-spacing:.05em;
+            padding:3px 9px; border-radius:99px}
+  .layerName{font-weight:700; font-size:15px}
+  .layerWhy{color:var(--muted); font-size:12.8px}
+  .mods{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+  .mod{border:1px solid var(--line); border-radius:9px; padding:11px 12px;
+       background:color-mix(in srgb,var(--blue-soft) 40%,transparent)}
+  .mod .id{font-size:10.5px; font-weight:700; color:var(--blue); letter-spacing:.07em}
+  .mod .nm{font-weight:650; font-size:13.4px; margin:2px 0 4px}
+  .mod .ds{font-size:12.4px; color:var(--ink2); line-height:1.5}
+  .mod.key{background:var(--green-soft); border-color:color-mix(in srgb,var(--green) 40%,transparent)}
+  .mod.key .id{color:var(--green)}
+  .pill{display:inline-block; font-size:10.5px; font-weight:600; padding:2px 7px;
+        border-radius:99px; margin-top:6px; letter-spacing:.03em}
+  .pill.ps{background:var(--accent-soft); color:var(--accent);
+           border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+
+  /* ---------- flow ---------- */
+  .flow{display:flex; align-items:stretch; gap:0; flex-wrap:wrap; margin:18px 0}
+  .step{flex:1 1 150px; background:var(--panel); border:1px solid var(--line);
+        border-radius:10px; padding:13px; text-align:center; position:relative; box-shadow:var(--shadow)}
+  .step .n{font-size:10.5px; color:var(--blue); font-weight:700; letter-spacing:.08em}
+  .step .t{font-weight:650; font-size:13.4px; margin:3px 0 3px}
+  .step .d{font-size:12px; color:var(--muted); line-height:1.45}
+  .arrow{display:flex; align-items:center; color:var(--muted); font-size:19px; padding:0 7px}
+  @media(max-width:760px){ .arrow{transform:rotate(90deg); padding:5px 0; width:100%; justify-content:center} }
+
+  /* ---------- wireframes ---------- */
+  .wf{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+      overflow:hidden; box-shadow:var(--shadow); margin:14px 0 6px}
+  .wf .bar{background:var(--navy); color:#fff; padding:9px 14px; font-size:12.4px;
+           display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+  .wf .bar span:last-child{color:#9dbcd8; font-size:11.5px}
+  .wf .body{padding:13px; display:grid; gap:9px}
+  .box{border:1.5px dashed color-mix(in srgb,var(--blue) 45%,var(--line));
+       border-radius:8px; padding:11px; background:color-mix(in srgb,var(--blue-soft) 35%,transparent);
+       min-height:52px}
+  .box .lbl{font-size:11px; font-weight:700; color:var(--blue); letter-spacing:.06em;
+            text-transform:uppercase; margin-bottom:4px}
+  .box .txt{font-size:12.3px; color:var(--ink2); line-height:1.5}
+  .box.solid{border-style:solid; background:var(--panel)}
+  .box.map{min-height:150px; display:flex; flex-direction:column; justify-content:center;
+           background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 16%,transparent),
+                      color-mix(in srgb,var(--accent) 13%,transparent))}
+  .r-2{display:grid; grid-template-columns:1fr 2.1fr; gap:9px}
+  .r-3{display:grid; grid-template-columns:1fr 2.6fr 1.2fr; gap:9px}
+  .r-half{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  @media(max-width:760px){ .r-2,.r-3,.r-half{grid-template-columns:1fr} }
+  .cap{font-size:12.4px; color:var(--muted); margin:0 0 22px}
+
+  ul{margin:0 0 12px; padding-left:19px; color:var(--ink2)}
+  li{margin-bottom:5px; font-size:13.8px; line-height:1.55}
+  li b,li strong{color:var(--ink)}
+
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--ink2); margin-top:14px}
+  .legend i{display:inline-block; width:11px; height:11px; border-radius:3px;
+            margin-right:6px; vertical-align:-1px}
+
+  footer{padding:32px 0 44px; color:var(--muted); font-size:12.6px}
+  footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">SIH1521</span>
+    <a href="#plan">What we're building</a>
+    <a href="#gap">The gap</a>
+    <a href="#modules">Modules</a>
+    <a href="#flow">Data flow</a>
+    <a href="#site">The website</a>
+    <a href="#pages">Page details</a>
+    <a href="#decisions">Open decisions</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="tag">Smart India Hackathon &nbsp;·&nbsp; Internal Round &nbsp;·&nbsp; Plan v1</span>
+    <h1>Explainable AI for heavy rainfall nowcasting from INSAT satellite data</h1>
+    <p class="lead">
+      A web-based system that watches live INSAT-3D / 3DR imagery, predicts where high-impact rain
+      will fall in the next few hours, explains <em>why</em> it thinks so, and tells the forecaster
+      when it should not be trusted.
+    </p>
+    <div class="facts">
+      <div class="fact"><b>Problem ID</b>SIH1521</div>
+      <div class="fact"><b>Organisation</b>ISRO</div>
+      <div class="fact"><b>Theme</b>Space Technology</div>
+      <div class="fact"><b>Category</b>Software</div>
+      <div class="fact"><b>Data</b>INSAT-3D / INSAT-3DR</div>
+      <div class="fact"><b>Horizon</b>Nowcast, 0–6 h</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ PLAN ============================ -->
+<section id="plan">
+  <div class="wrap">
+    <div class="kicker">Section 01</div>
+    <h2>What we are going to do</h2>
+    <p class="sub">
+      Build a nowcasting system that takes the last few INSAT satellite frames, outputs a
+      grid-wise probability of heavy rain for the next 30 minutes to 3 hours, and attaches to every
+      single prediction three things: the reason, the confidence, and the known blind spot that might
+      make it wrong.
+    </p>
+
+    <div class="grid g3">
+      <div class="card neutral">
+        <h4>1 · The model</h4>
+        <p>A learned, time-aware model over multiple satellite channels — not a fixed formula on one
+        pixel. It sees how clouds are <em>growing</em>, not just how cold they are right now.</p>
+      </div>
+      <div class="card neutral">
+        <h4>2 · The explanation</h4>
+        <p>Built into the running system, not bolted on for the demo. Which channel mattered, which
+        part of the image it looked at, and how far back in time.</p>
+      </div>
+      <div class="card neutral">
+        <h4>3 · The web application</h4>
+        <p>Prediction, measured accuracy, and explanation on one site — because the problem statement
+        names all three as the final output.</p>
+      </div>
+    </div>
+
+    <h3>The five requirements, from the problem statement itself</h3>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th style="width:52px">#</th><th style="width:210px">Requirement</th><th>What it forces us to do</th></tr></thead>
+        <tbody>
+          <tr><td><b>R1</b></td><td><b>Nowcasting</b>, not forecasting</td>
+              <td>Work in the 0–6 hour window on live frames. This is a different problem from monsoon or seasonal prediction.</td></tr>
+          <tr><td><b>R2</b></td><td><b>Heavy / high-impact</b> events</td>
+              <td>Target the rare, damaging episodes — not average rainfall. The word <em>impact</em> means location matters, not just millimetres.</td></tr>
+          <tr><td><b>R3</b></td><td><b>Satellite data</b> as input</td>
+              <td>INSAT-3D / 3DR are named explicitly. Ground gauges and reanalysis are for validation, not for the main input.</td></tr>
+          <tr><td><b>R4</b></td><td><b>Most important predictors</b></td>
+              <td>The system must report which inputs drove each warning — globally and per prediction.</td></tr>
+          <tr><td><b>R5</b></td><td><b>Why a model can fail</b></td>
+              <td>A separate job from R4. The system must flag at run time when it is likely wrong, and say why. <b>Most teams will skip this. It is written into the PS.</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ GAP ============================ -->
+<section id="gap">
+  <div class="wrap">
+    <div class="kicker">Section 02</div>
+    <h2>The gap we are filling</h2>
+    <p class="sub">
+      India already produces satellite rainfall products. Our claim is not that nothing exists —
+      it is that what exists estimates <em>the present</em> with a fixed formula, and loses skill exactly
+      in the heavy category we are asked to predict.
+    </p>
+
+    <div class="grid g3">
+      <div class="card neutral">
+        <h4>What exists today</h4>
+        <p>INSAT-3D rainfall products (IMSRA, Hydro-Estimator, QPE), operational at IMD and MOSDAC
+        since 2014. IMD issues district-level nowcast warnings for the next 2–3 hours. Doppler radar
+        covers much of the country.</p>
+      </div>
+      <div class="card bad">
+        <h4>Where it falls short</h4>
+        <p>IMSRA is an empirical power-law on infrared brightness temperature — one pixel, one number,
+        no memory of the last 90 minutes, no learning, no explanation, no confidence. Radar coverage
+        still has gaps over coastal, hilly and island regions, and radar is blocked by terrain.</p>
+      </div>
+      <div class="card good">
+        <h4>What we add</h4>
+        <p>A model that learns from a <em>sequence</em> of multi-channel frames to predict the near
+        future; that reports its own most important predictors; and that raises its hand when the
+        situation is outside what it knows.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><b>Say this carefully on stage.</b> Published validation of INSAT-3D rainfall products against
+      IMD gridded rainfall shows the infrared algorithms losing skill in the heavy and very-heavy
+      categories — in one case study the Nash–Sutcliffe Efficiency for IMSRA went negative, meaning the
+      estimate did worse than simply using the average value.</p>
+      <p>These are specific case studies, not a blanket verdict on IMSRA. The fair framing is:
+      <em>infrared-only empirical algorithms lose skill in the heavy categories, which is the motivation
+      for a learned, multi-channel, time-aware approach.</em> Full citations are in the research brief.</p>
+    </div>
+
+    <h3>The physical limits we inherit — and must design around</h3>
+    <p class="sub" style="margin-bottom:14px">
+      The satellite sees the <em>top</em> of the cloud, not the rain that reaches the ground. Every one of
+      these is a real, documented failure mode, and each one becomes a flag inside module M11.
+    </p>
+    <div class="grid g3">
+      <div class="card bad"><h4>Cold cirrus false alarm</h4>
+        <p>Thin high cirrus and dying storm anvils are very cold on top but produce little rain. An
+        infrared model cries wolf.</p></div>
+      <div class="card bad"><h4>Warm rain missed</h4>
+        <p>Shallow warm clouds — common on the west coast — can rain heavily without ever getting cold
+        on top. The model simply does not see them.</p></div>
+      <div class="card bad"><h4>Orographic underestimation</h4>
+        <p>Hill-forced rain often comes from low cloud, sometimes hidden under higher cloud. Infrared
+        cannot separate raining from non-raining cloud there.</p></div>
+      <div class="card bad"><h4>Parallax shift</h4>
+        <p>A geostationary satellite views India at a slant, so a tall cloud appears displaced from the
+        ground point actually beneath it.</p></div>
+      <div class="card bad"><h4>Class imbalance</h4>
+        <p>Heavy rain is a tiny fraction of all samples. A lazy model scores 99% accuracy by always
+        saying &ldquo;no&rdquo;.</p></div>
+      <div class="card bad"><h4>Blurry forecasts</h4>
+        <p>Averaging losses reward a smeared prediction that loses the sharp intense core — which is
+        the part that actually causes damage.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MODULES ============================ -->
+<section id="modules">
+  <div class="wrap">
+    <div class="kicker">Section 03</div>
+    <h2>System modules</h2>
+    <p class="sub">
+      Fifteen modules across six layers. Green modules are the ones that differentiate us — they are
+      what the problem statement asks for and what most teams will not build.
+    </p>
+
+    <div class="layer">
+      <div class="layerHead"><span class="layerNum">LAYER 1</span><span class="layerName">Data</span>
+        <span class="layerWhy">Getting the satellite into a usable array</span></div>
+      <div class="mods">
+        <div class="mod"><div class="id">M1</div><div class="nm">Data Ingestion</div>
+          <div class="ds">Pulls INSAT-3D/3DR Imager L1 and Sounder L2 from MOSDAC. Standing orders, retry on
+          missing frames, archive backfill for training.</div></div>
+        <div class="mod"><div class="id">M2</div><div class="nm">Preprocessing &amp; Grid Harmonisation</div>
+          <div class="ds">Regrids every channel onto one grid — VIS/SWIR 1 km, MWIR/TIR 4 km, WV 8 km and
+          Sounder 10 km all differ. Geo-registration, masking, normalisation, time-stacking.</div></div>
+        <div class="mod"><div class="id">M3</div><div class="nm">Ground Truth &amp; Label Builder</div>
+          <div class="ds">Co-registers the reference rainfall dataset, converts it to heavy-rain labels,
+          and builds a strictly time-separated train / validation / test split.</div></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layerHead"><span class="layerNum">LAYER 2</span><span class="layerName">Features</span>
+        <span class="layerWhy">Making the inputs mean something to a forecaster</span></div>
+      <div class="mods">
+        <div class="mod"><div class="id">M4</div><div class="nm">Physical Feature Engineering</div>
+          <div class="ds">Derives TIR1−TIR2 (cirrus vs deep convection), cloud-top cooling rate, cold-cloud
+          area growth, WV−TIR difference, and Sounder instability indices. This is what makes the XAI
+          output readable rather than pixel noise.</div></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layerHead"><span class="layerNum">LAYER 3</span><span class="layerName">Models</span>
+        <span class="layerWhy">The prediction itself, plus honest comparisons</span></div>
+      <div class="mods">
+        <div class="mod"><div class="id">M5</div><div class="nm">Baseline Models</div>
+          <div class="ds">Persistence and optical-flow extrapolation. Non-negotiable — without these our
+          accuracy number means nothing.</div></div>
+        <div class="mod"><div class="id">M6</div><div class="nm">Nowcasting Core Model</div>
+          <div class="ds">Takes the stacked spatio-temporal input; outputs per-grid-box probability of
+          crossing a heavy-rain threshold at each lead time.</div></div>
+        <div class="mod"><div class="id">M7</div><div class="nm">Model Zoo &amp; Training Harness</div>
+          <div class="ds">Trains and stores multiple candidates with imbalance-aware loss. Exists because
+          the PS says accuracy of the <em>models</em> — plural.</div></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layerHead"><span class="layerNum">LAYER 4</span><span class="layerName">Explainability</span>
+        <span class="layerWhy">The differentiator — R4 and R5 live here</span></div>
+      <div class="mods">
+        <div class="mod key"><div class="id">M8</div><div class="nm">Global Explainability</div>
+          <div class="ds">Which channels and features matter to the model overall.
+          <span class="pill ps">PS: most important predictors</span></div></div>
+        <div class="mod key"><div class="id">M9</div><div class="nm">Local Explainability</div>
+          <div class="ds">Per-prediction: spatial attribution (where in the image), feature attribution
+          (which channel), temporal attribution (how far back).
+          <span class="pill ps">PS: explainable module</span></div></div>
+        <div class="mod key"><div class="id">M10</div><div class="nm">Explanation Quality Check</div>
+          <div class="ds">Cross-checks that two independent XAI methods agree, and runs randomisation
+          sanity checks. Guards us against the known disagreement problem.</div></div>
+        <div class="mod key"><div class="id">M11</div><div class="nm">Confidence &amp; Failure Diagnosis</div>
+          <div class="ds">Flags at run time when the prediction is untrustworthy — out-of-distribution
+          input, known physical blind spot, missing or stale frame — and says so in plain language.
+          <span class="pill ps">PS: why a model can fail</span></div></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layerHead"><span class="layerNum">LAYER 5</span><span class="layerName">Evaluation</span>
+        <span class="layerWhy">The number we are allowed to put on a slide</span></div>
+      <div class="mods">
+        <div class="mod key"><div class="id">M12</div><div class="nm">Verification Engine</div>
+          <div class="ds">POD, FAR, CSI, HSS, SEDI, FSS, Brier — broken down per lead time and per
+          threshold, for every model against every baseline.
+          <span class="pill ps">PS: associated accuracy</span></div></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layerHead"><span class="layerNum">LAYER 6</span><span class="layerName">Serving</span>
+        <span class="layerWhy">Turning it into the deliverable</span></div>
+      <div class="mods">
+        <div class="mod"><div class="id">M13</div><div class="nm">Inference Pipeline</div>
+          <div class="ds">Runs on each new satellite frame: ingest → preprocess → predict → explain →
+          score confidence → store. Degrades visibly when a frame is missing.</div></div>
+        <div class="mod"><div class="id">M14</div><div class="nm">Storage &amp; API</div>
+          <div class="ds">Stores predictions, explanations, confidence flags and verification results;
+          exposes them to the frontend.</div></div>
+        <div class="mod key"><div class="id">M15</div><div class="nm">Web Application</div>
+          <div class="ds">The user-facing deliverable. Detailed in Sections 05 and 06 below.
+          <span class="pill ps">PS: deliverable 3</span></div></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>Differentiating module — do not cut these</span>
+      <span><i style="background:var(--blue)"></i>Supporting module</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FLOW ============================ -->
+<section id="flow">
+  <div class="wrap">
+    <div class="kicker">Section 04</div>
+    <h2>How data moves through the system</h2>
+    <p class="sub">One pass of this pipeline runs every time a new satellite frame arrives.</p>
+
+    <div class="flow">
+      <div class="step"><div class="n">M1</div><div class="t">Ingest</div>
+        <div class="d">New INSAT frame arrives from MOSDAC</div></div>
+      <div class="arrow">&#8594;</div>
+      <div class="step"><div class="n">M2 · M4</div><div class="t">Prepare</div>
+        <div class="d">Regrid, mask, stack last N frames, derive physical features</div></div>
+      <div class="arrow">&#8594;</div>
+      <div class="step"><div class="n">M6</div><div class="t">Predict</div>
+        <div class="d">Grid-wise probability per lead time and threshold</div></div>
+      <div class="arrow">&#8594;</div>
+      <div class="step"><div class="n">M9</div><div class="t">Explain</div>
+        <div class="d">Spatial, feature and temporal attribution for each cell</div></div>
+      <div class="arrow">&#8594;</div>
+      <div class="step"><div class="n">M11</div><div class="t">Judge itself</div>
+        <div class="d">Confidence score + failure-mode flag</div></div>
+      <div class="arrow">&#8594;</div>
+      <div class="step"><div class="n">M14 · M15</div><div class="t">Serve</div>
+        <div class="d">Store and render on the website</div></div>
+    </div>
+
+    <p class="cap">
+      Running in parallel and offline: <b>M3</b> builds labels, <b>M5</b> and <b>M7</b> train the
+      candidate models, and <b>M12</b> scores all of them so the accuracy dashboard always reflects the
+      deployed model.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ SITE ============================ -->
+<section id="site">
+  <div class="wrap">
+    <div class="kicker">Section 05</div>
+    <h2>The website</h2>
+    <p class="sub">
+      Five pages. The problem statement names three things that must be visible — the prediction, the
+      measured accuracy, and the explanation — so each one gets real estate rather than a footnote.
+      These are layout sketches, not final visual design.
+    </p>
+
+    <!-- PAGE 1 -->
+    <h3>Page 1 — Live Nowcast <span style="font-weight:400;color:var(--muted);font-size:13.5px">(landing)</span></h3>
+    <div class="wf">
+      <div class="bar"><span><b>Live Nowcast</b> — heavy rain probability</span>
+        <span>Last frame 14:15 IST · data fresh · region: study area</span></div>
+      <div class="body">
+        <div class="r-3">
+          <div class="box"><div class="lbl">Controls</div><div class="txt">
+            Lead time: +30 m / +1 h / +2 h / +3 h<br>
+            Threshold: heavy / very heavy<br>
+            Underlay: TIR-1, WV, VIS<br>
+            Overlay opacity</div></div>
+          <div class="box map"><div class="lbl">Map canvas</div><div class="txt">
+            Grid-wise heavy-rain probability over the study region, colour-graded.<br>
+            <b>Click any cell to open the explanation panel.</b></div></div>
+          <div class="box"><div class="lbl">Active alerts</div><div class="txt">
+            Cells above threshold, sorted by probability, each with a confidence badge
+            (high / medium / low).</div></div>
+        </div>
+        <div class="box solid"><div class="lbl">Frame timeline</div><div class="txt">
+          Animation of the recent satellite frames looping into the forecast, with play and scrub —
+          so the user sees exactly what the model saw.</div></div>
+      </div>
+    </div>
+    <p class="cap">Satisfies R1, R2 and the &ldquo;prediction&rdquo; part of deliverable 3.</p>
+
+    <!-- PAGE 2 -->
+    <h3>Page 2 — Explanation Panel <span style="font-weight:400;color:var(--muted);font-size:13.5px">(slides over Page 1)</span></h3>
+    <div class="wf">
+      <div class="bar"><span><b>Why this warning?</b> — cell 18.9&deg;N, 72.8&deg;E · +2 h</span>
+        <span>Confidence: LOW</span></div>
+      <div class="body">
+        <div class="box solid"><div class="lbl">Verdict</div><div class="txt">
+          One sentence: probability, lead time, threshold. Readable in two seconds.</div></div>
+        <div class="r-half">
+          <div class="box"><div class="lbl">Spatial attribution</div><div class="txt">
+            Heat map thumbnail — where in the image the model was looking.</div></div>
+          <div class="box"><div class="lbl">Feature attribution</div><div class="txt">
+            Ranked bars — which channels and derived features drove this prediction.</div></div>
+        </div>
+        <div class="r-half">
+          <div class="box"><div class="lbl">Temporal attribution</div><div class="txt">
+            Strip showing how far back in time the model relied on.</div></div>
+          <div class="box" style="border-color:color-mix(in srgb,var(--warn) 55%,transparent);background:var(--warn-soft)">
+            <div class="lbl" style="color:var(--warn)">Failure-mode flag</div><div class="txt">
+            <b>Low confidence.</b> Cloud top is cold but the TIR1−TIR2 signature resembles thin cirrus
+            rather than a deep convective tower, and this situation lies outside the model's training
+            range.</div></div>
+        </div>
+        <div class="box solid"><div class="lbl">What would change this</div><div class="txt">
+          The counterfactual line — what would have had to be different for the alarm not to fire.</div></div>
+      </div>
+    </div>
+    <p class="cap">Satisfies R4 and R5, and the &ldquo;explainable component&rdquo; part of deliverable 3. <b>This is the page that wins or loses the round.</b></p>
+
+    <!-- PAGE 3 -->
+    <h3>Page 3 — Model Accuracy Dashboard</h3>
+    <div class="wf">
+      <div class="bar"><span><b>Verification</b> — how well do our models actually do?</span>
+        <span>Evaluation period and ground-truth dataset stated on page</span></div>
+      <div class="body">
+        <div class="r-2">
+          <div class="box"><div class="lbl">Model selector</div><div class="txt">
+            Our candidate models, plus persistence and optical-flow baselines, plus an existing INSAT
+            rainfall product where comparable.</div></div>
+          <div class="box"><div class="lbl">Score matrix</div><div class="txt">
+            POD · FAR · CSI · HSS · SEDI · FSS · Brier —<br>rows = lead time, columns = threshold.
+            No bare accuracy percentage anywhere on this page.</div></div>
+        </div>
+        <div class="r-half">
+          <div class="box"><div class="lbl">Skill vs lead time</div><div class="txt">
+            All models on one chart. Skill decays with lead time and we show it.</div></div>
+          <div class="box"><div class="lbl">Reliability plot</div><div class="txt">
+            Calibration of the probability output — are our 70% forecasts right 70% of the time?</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Satisfies the &ldquo;associated accuracy of the models worked on&rdquo; part of deliverable 3.</p>
+
+    <!-- PAGE 4 -->
+    <h3>Page 4 — Event Replay <span style="font-weight:400;color:var(--muted);font-size:13.5px">(the demo page)</span></h3>
+    <div class="wf">
+      <div class="bar"><span><b>Event Replay</b> — case study</span><span>scrub through a past heavy-rain event</span></div>
+      <div class="body">
+        <div class="r-2">
+          <div class="box"><div class="lbl">Event picker</div><div class="txt">
+            Choose a past heavy-rain episode from the test period.</div></div>
+          <div class="box map"><div class="lbl">Synchronised replay</div><div class="txt">
+            Prediction, explanation and confidence evolving frame by frame, next to what actually
+            happened.</div></div>
+        </div>
+        <div class="box solid"><div class="lbl">Timeline scrubber</div><div class="txt">
+          Step through the event. This is what we drive live on stage — it removes any dependence on
+          real-time data during the presentation.</div></div>
+      </div>
+    </div>
+    <p class="cap">Not required by the PS, but it is the safest and most persuasive demo.</p>
+
+    <!-- PAGE 5 -->
+    <h3>Page 5 — Data &amp; Methods</h3>
+    <div class="wf">
+      <div class="bar"><span><b>Data &amp; Methods</b> — what we used and what we cannot do</span><span>transparency page</span></div>
+      <div class="body">
+        <div class="r-half">
+          <div class="box"><div class="lbl">Data sources</div><div class="txt">
+            INSAT channels used with their resolutions and cadence; Sounder products; the ground-truth
+            dataset and why we chose it.</div></div>
+          <div class="box"><div class="lbl">Our definitions</div><div class="txt">
+            Exactly what we count as a heavy / high-impact event, and the reasoning behind that threshold.</div></div>
+        </div>
+        <div class="box solid"><div class="lbl">Known limitations</div><div class="txt">
+          The physical blind spots from Section 02, the ground-truth uncertainty, and the scope of our
+          study region and period — stated by us, before a judge states them for us.</div></div>
+      </div>
+    </div>
+    <p class="cap">Judges reward this page, and it pre-empts the hardest questions.</p>
+  </div>
+</section>
+
+<!-- ============================ PAGES TABLE ============================ -->
+<section id="pages">
+  <div class="wrap">
+    <div class="kicker">Section 06</div>
+    <h2>Page-by-page component list</h2>
+    <p class="sub">The build checklist for module M15.</p>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th style="width:150px">Page</th><th>Components</th><th style="width:120px">Serves</th></tr></thead>
+        <tbody>
+          <tr><td><b>Live Nowcast</b></td>
+            <td>Header with frame timestamp and freshness chip · map canvas with probability overlay ·
+            lead-time selector · threshold selector · channel underlay toggle · opacity slider ·
+            frame animation timeline · active-alert list with confidence badges</td>
+            <td>R1, R2</td></tr>
+          <tr><td><b>Explanation Panel</b></td>
+            <td>Verdict line · confidence badge · spatial attribution map · feature attribution bars ·
+            temporal attribution strip · failure-mode flag · counterfactual line</td>
+            <td>R4, R5</td></tr>
+          <tr><td><b>Accuracy Dashboard</b></td>
+            <td>Model selector · score matrix by lead time and threshold · skill-vs-lead-time chart ·
+            reliability plot · evaluation metadata block</td>
+            <td>Deliverable 3</td></tr>
+          <tr><td><b>Event Replay</b></td>
+            <td>Event picker · synchronised prediction-vs-observation replay · timeline scrubber ·
+            per-frame explanation</td>
+            <td>Demo</td></tr>
+          <tr><td><b>Data &amp; Methods</b></td>
+            <td>Data source table · threshold definition · ground-truth justification ·
+            known-limitations list</td>
+            <td>Credibility</td></tr>
+          <tr><td><b>Shared</b></td>
+            <td>Colour legend · confidence badge · timestamp / freshness chip · loading state ·
+            no-data state · degraded-mode banner when a satellite frame is missing</td>
+            <td>All pages</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p><b>One design rule for the whole site.</b> The user is a duty forecaster or a district disaster
+      officer under time pressure — not a data scientist. Every explanation must be readable in about
+      ten seconds. A raw attribution plot is not that. A short sentence plus a heat map is.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DECISIONS ============================ -->
+<section id="decisions">
+  <div class="wrap">
+    <div class="kicker">Section 07</div>
+    <h2>Decisions still open</h2>
+    <p class="sub">These must be settled before the slides are designed. Each one changes what we build.</p>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th style="width:56px">#</th><th style="width:250px">Decision</th><th>Why it cannot be skipped</th></tr></thead>
+        <tbody>
+          <tr><td><b>D1</b></td><td>What exactly counts as a heavy / high-impact event for us?</td>
+              <td>IMD's thresholds are daily, but we are nowcasting. We need a short-duration threshold we can justify — and &ldquo;impact&rdquo; invites us to weigh location, not only millimetres.</td></tr>
+          <tr><td><b>D2</b></td><td>Which region and which period do we train on?</td>
+              <td>A national model on ten years of data is not buildable in a hackathon. A well-chosen, clearly stated scope is defensible; hiding the scope is not.</td></tr>
+          <tr><td><b>D3</b></td><td>What is our ground truth?</td>
+              <td>It decides everything downstream — labels, metrics, and the honesty of our accuracy claim.</td></tr>
+          <tr><td><b>D4</b></td><td>Imager only, or Imager plus Sounder?</td>
+              <td>Sounder instability indices offer longer lead time but arrive less often and at coarser resolution. A real trade-off we must be able to argue.</td></tr>
+          <tr><td><b>D5</b></td><td>Which XAI methods, and can we show they agree?</td>
+              <td>Different XAI methods can disagree on the same model and input. Picking one and trusting it is a weakness a sharp judge can open up.</td></tr>
+          <tr><td><b>D6</b></td><td>Predict a rain amount, or the probability of crossing a threshold?</td>
+              <td>Probability of exceedance suits a warning system and lets us report calibration. It also changes which metrics apply.</td></tr>
+          <tr><td><b>D7</b></td><td>Live data or replayed archive for the demo?</td>
+              <td>MOSDAC access tiers differ. A replayed archive demo is honest; claiming a live feed we do not have is not.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Status:</b> planning document, version 1. Nothing here has been built yet, and no accuracy
+    figures are claimed. All supporting statistics, citations and source links are in the accompanying
+    research brief PDF.</p>
+    <p>Problem Statement SIH1521 · ISRO · Space Technology · Software · Smart India Hackathon internal round.</p>
+  </div>
+</footer>
+
+</body>
+</html>

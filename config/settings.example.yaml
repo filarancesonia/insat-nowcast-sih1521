@@ -1,0 +1,142 @@
+# ---------------------------------------------------------------------------
+# M1 ingestion configuration — EXAMPLE
+#
+# Copy this to config/settings.yaml and edit. settings.yaml is gitignored.
+#
+# NEVER put a username or password in this file. Credentials are read from the
+# environment variables named below, at run time.
+# ---------------------------------------------------------------------------
+
+# Where validated products are stored. Append-only in normal use.
+raw_store: data/raw
+
+# SQLite catalog of what we hold, what is missing, and what failed.
+catalog_path: data/catalog.sqlite
+
+# ---------------------------------------------------------------------------
+# Provider: where bytes come from.
+#
+#   local  Scan a folder of files downloaded by hand from MOSDAC.
+#          This is the mode that works today.
+#   http   Download from a configured URL. Requires http.url_template below.
+# ---------------------------------------------------------------------------
+provider: local
+
+# Folder the local provider scans (searched recursively).
+local_source_dir: data/incoming
+
+# Delete the source file after a successful copy into the raw store.
+# Off by default — we do not silently delete a teammate's manual download.
+local_consume: false
+
+http:
+  # DELIBERATELY BLANK.
+  #
+  # MOSDAC serves INSAT data through a login-protected ordering system and the
+  # download URL depends on the account tier (NRT vs general user). We have not
+  # guessed an endpoint here: shipping an unverified URL would give us code that
+  # looks finished and fails on demo day.
+  #
+  # Once someone confirms the real download URL from their registered MOSDAC
+  # account, put it here. Placeholders available:
+  #   {filename} {satellite} {sensor} {level} {qualifier}
+  #   {date} {time} {year} {month} {day} {hour} {minute} {doy}
+  #
+  # Example shape only:
+  #   url_template: "https://<host>/<path>/{year}/{month}/{day}/{filename}"
+  url_template: ""
+
+  # Names of environment variables holding credentials. Values live only in the
+  # environment, never in this file.
+  username_env: MOSDAC_USERNAME
+  password_env: MOSDAC_PASSWORD
+  token_env: MOSDAC_TOKEN
+
+  timeout_seconds: 120
+  verify_tls: true
+  headers: {}
+
+retry:
+  max_attempts: 4
+  initial_delay_seconds: 2
+  backoff_factor: 3
+  max_delay_seconds: 120
+  jitter: 0.25
+
+# ---------------------------------------------------------------------------
+# Product streams to ingest.
+#
+# cadence_minutes is the NOMINAL interval. Real archives have gaps for eclipse
+# periods, maintenance and station outages — that is what `gaps` is for.
+#
+# Cadence reference (research brief, section 4.3):
+#   INSAT-3D Imager    ~25 min frame time; Indian region at 30 min (HH:00, HH:30)
+#   3D + 3DR staggered ~15 min combined
+#   INSAT-3D Sounder   ~3 hourly full frame
+#   INSAT-3DR Sounder  ~hourly
+# ---------------------------------------------------------------------------
+products:
+  # Primary model input: Imager L1B standard frames.
+  - satellite: "3D"
+    sensor: IMG
+    level: L1B
+    qualifier: STD
+    cadence_minutes: 30
+    slot_offsets: [0, 30]
+    enabled: true
+
+  # INSAT-3DR imager. Combined with 3D this gives the ~15 min staggered stream.
+  # Note: the "3R" satellite id is an observed convention, not stated in the 2014
+  # format document. Turn on strict_satellite_ids to reject it.
+  - satellite: "3R"
+    sensor: IMG
+    level: L1B
+    qualifier: STD
+    cadence_minutes: 30
+    slot_offsets: [15, 45]
+    enabled: false
+
+  # Sounder L2B — instability indices (Lifted Index, precipitable water) that
+  # feed the M4 features. Coarser and less frequent, but longer lead time.
+  - satellite: "3D"
+    sensor: SND
+    level: L2B
+    qualifier: SA1
+    cadence_minutes: 180
+    enabled: false
+
+  # Operational rainfall products. NOT model inputs — these are the benchmark
+  # M12 will score us against. See research brief section 5.3.
+  - satellite: "3D"
+    sensor: IMG
+    level: L2B
+    qualifier: HEM
+    cadence_minutes: 30
+    slot_offsets: [0, 30]
+    enabled: false
+
+  - satellite: "3D"
+    sensor: IMG
+    level: L2G
+    qualifier: IMR
+    cadence_minutes: 30
+    slot_offsets: [0, 30]
+    enabled: false
+
+# ---------------------------------------------------------------------------
+# Safety settings
+# ---------------------------------------------------------------------------
+
+# Reject satellite ids not confirmed by the 2014 format document (i.e. 3R, 3S).
+strict_satellite_ids: false
+
+# Open each downloaded file and check its structure before storing it.
+# Leave this on. It is what stops a truncated file or an HTML error page from
+# entering the training set.
+validate_contents: true
+
+# Smallest plausible product size. Anything smaller is a truncated download.
+min_file_bytes: 4096
+
+# Guard against a runaway backfill request.
+max_backfill_days: 400
